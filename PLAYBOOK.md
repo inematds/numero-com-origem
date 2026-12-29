@@ -6,7 +6,7 @@
 
 ```
 numero-com-origem/
-  kit/        PEDIDO.md · CHECKLIST.md · definicoes.csv · enderecos.csv · confere.py
+  kit/        PEDIDO.md · CHECKLIST.md (e .en/.es) · definicoes.csv · enderecos.csv · confere.py
   exemplos/   um relatório com problema e o mesmo relatório corrigido
   testes/     test_confere.py
 ```
@@ -47,7 +47,7 @@ python3 kit/confere.py meu-relatorio/relatorio.md \
 | FALTA PREENCHER | completar o endereço |
 | NÃO BATE | corrigir o relatório pelo valor do sistema |
 | DOIS VALORES | decidir qual vale naquele período |
-| REPETIDO | registrar o endereço da outra medida, ou escrever o nome da medida na frase |
+| REPETIDO | pôr na tabela uma linha para cada vez que o valor aparece, na ordem do relatório |
 | FORMATO AMBÍGUO | escrever no formato brasileiro: 12.000,00 |
 | ORIGEM COMPLETA | pode ir; a pessoa que conferiu responde por ele |
 

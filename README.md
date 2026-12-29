@@ -33,7 +33,7 @@ Este kit serve para você descobrir, antes da reunião, quais números do relat�
 - **[Lista de conferência](kit/CHECKLIST.md)**: oito itens para olhar antes de o relatório sair, sem instalar nada.
 - **[Exemplos](exemplos/)**: um relatório inventado com dois números a resolver e a versão corrigida.
 - **[Playbook](PLAYBOOK.md)**: da pasta vazia ao relatório conferido.
-- **[Testes](testes/test_confere.py)**: 24 casos do conferidor.
+- **[Testes](testes/test_confere.py)**: 25 casos do conferidor.
 
 ---
 
@@ -69,7 +69,7 @@ python3 kit/confere.py exemplos/relatorio-corrigido.md --enderecos exemplos/ende
 | `FALTA PREENCHER` | o endereço está incompleto |
 | `NÃO BATE` | o valor anotado do sistema é outro |
 | `DOIS VALORES` | a mesma medida, no mesmo período, tem dois valores |
-| `REPETIDO` | o mesmo valor aparece em outra linha que a tabela não cobre |
+| `REPETIDO` | o valor aparece mais vezes no relatório do que na tabela; ponha uma linha para cada vez |
 | `FORMATO AMBÍGUO` | `12,000` ou `12.5`: escreva no formato brasileiro |
 | `ORIGEM COMPLETA` | dá para refazer o caminho, e uma pessoa anotou o valor |
 

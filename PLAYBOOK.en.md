@@ -49,7 +49,7 @@ python3 kit/confere.py meu-relatorio/relatorio.md \
 | FALTA PREENCHER (FIELDS MISSING) | complete the address |
 | NÃO BATE (MISMATCH) | correct the report using the system's value |
 | DOIS VALORES (TWO VALUES) | decide which one applies to that period |
-| REPETIDO (REPEATED) | record the address of the other measure, or write the measure's name in the sentence |
+| REPETIDO (REPEATED) | add one row to the table for each time the value appears, in the order of the report |
 | FORMATO AMBÍGUO (AMBIGUOUS FORMAT) | write it in Brazilian format: 12.000,00 |
 | ORIGEM COMPLETA (SOURCE COMPLETE) | it can go out; the person who checked it answers for it |
 

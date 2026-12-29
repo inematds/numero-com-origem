@@ -35,7 +35,7 @@ Este kit sirve para que descubras, antes de la reunión, qué números del infor
 - **[Lista de verificación](kit/CHECKLIST.es.md)**: ocho puntos para revisar antes de que salga el informe, sin instalar nada.
 - **[Ejemplos](exemplos/)**: un informe inventado con dos números por resolver y la versión corregida.
 - **[Playbook](PLAYBOOK.es.md)**: de la carpeta vacía al informe verificado.
-- **[Pruebas](testes/test_confere.py)**: 24 casos del verificador.
+- **[Pruebas](testes/test_confere.py)**: 25 casos del verificador.
 
 ---
 
@@ -71,7 +71,7 @@ python3 kit/confere.py exemplos/relatorio-corrigido.md --enderecos exemplos/ende
 | `FALTA PREENCHER` (falta completar) | la dirección está incompleta |
 | `NÃO BATE` (no coincide) | el valor anotado del sistema es otro |
 | `DOIS VALORES` (dos valores) | la misma medida, en el mismo período, tiene dos valores |
-| `REPETIDO` (repetido) | el mismo valor aparece en otra línea que la tabla no cubre |
+| `REPETIDO` (repetido) | el valor aparece más veces en el informe que en la tabla; agrega una línea por cada vez |
 | `FORMATO AMBÍGUO` (formato ambiguo) | `12,000` o `12.5`: escríbelo en formato brasileño |
 | `ORIGEM COMPLETA` (origen completo) | se puede rehacer el camino, y una persona anotó el valor |
 

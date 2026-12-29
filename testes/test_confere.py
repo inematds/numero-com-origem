@@ -36,16 +36,24 @@ class Confere(unittest.TestCase):
         self.assertEqual((len(s), [f[1] for f in fora]), (1, ["1.", "31/03/2026", "2025"]))
 
     # os casos em que uma versão anterior aprovava o que não devia
-    def test_mesmo_valor_outra_medida(self):
-        self.assertIn("REPETIDO", sit("Receita: R$ 1 mil\nCusto: R$ 1 mil", e()))
-        self.assertIn("REPETIDO", sit("Receita de R$ 1 mil e custo de R$ 1 mil", e()))
+    def test_valor_repetido_pede_uma_linha_por_vez(self):
+        for t in ("Receita: R$ 1 mil\nCusto: R$ 1 mil", "Receita de R$ 1 mil e custo de R$ 1 mil",
+                  "Receita: R$ 1 mil\nCusto: R$ 1 mil (igual à receita)", "Receita: R$ 1 mil\nA receita de R$ 1 mil subiu"):
+            self.assertEqual(sit(t, e()), ["ORIGEM COMPLETA", "REPETIDO"], t)
 
-    def test_mesma_medida_repetida(self):
-        self.assertEqual(sit("Receita: R$ 1 mil\nA receita de R$ 1 mil subiu", e()), ["ORIGEM COMPLETA"])
-
-    def test_um_endereco_para_cada(self):
+    def test_uma_linha_por_vez_na_ordem(self):
         d = DEF + [{"medida": "custo", "definicao": "o que saiu", "sistema_oficial": "Contabilidade"}]
-        self.assertEqual(sit("Receita: R$ 1 mil\nCusto: R$ 1 mil", e(), e(medida="custo"), defs=d), ["ORIGEM COMPLETA"] * 2)
+        s = c.confere("Receita: R$ 1 mil\nCusto: R$ 1 mil", [e(), e(medida="custo")], d)[0]
+        self.assertEqual([(x[0], x[2], x[3][:5]) for x in s], [("ORIGEM COMPLETA", [1], "Recei"), ("ORIGEM COMPLETA", [2], "custo")])
+
+    def test_quantidade_no_titulo(self):
+        for t in ("# 350 clientes ativos", "# 1.200 clientes", "USD1200 de custo"):
+            self.assertEqual(sit(t, e()), ["SEM ORIGEM"], t)
+
+    def test_tres_casas_decimais(self):
+        x = e("0,125%", valor_no_sistema="0,125%")
+        self.assertEqual(sit("Taxa: 0,125%", x), ["ORIGEM COMPLETA"])
+        self.assertEqual(sit("Taxa: 12,1250%", e("12,1250%", valor_no_sistema="12,1250%")), ["ORIGEM COMPLETA"])
 
     def test_marca_sem_origem(self):
         self.assertEqual(sit("Receita: R$ 1 mil\nMargem: [SEM ORIGEM]", e()), ["SEM ORIGEM", "ORIGEM COMPLETA"])

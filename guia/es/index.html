@@ -743,7 +743,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <ul class="lista sim">
 <li><div><strong>Cifra sin ninguna dirección</strong><span>la IA pudo inventarla o calcularla sin avisar.</span></div></li>
 <li><div><strong>Fuente cambiada</strong><span>el valor vino de un sistema que no es el oficial.</span></div></li>
-<li><div><strong>Valor repetido sin dueño</strong><span>el mismo valor aparece en dos medidas y solo una tiene dirección.</span></div></li>
+<li><div><strong>Valor repetido</strong><span>si un valor aparece dos veces, cada vez necesita su propia dirección.</span></div></li>
 <li><div><strong>Valor que no coincide</strong><span>el informe dice una cosa y tu nota del sistema dice otra.</span></div></li>
 </ul>
 </div>
@@ -824,7 +824,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <li><div><strong>Lista de verificación</strong><span>ocho puntos para mirar antes de que salga el informe, sin instalar nada.</span></div></li>
 <li><div><strong>Ejemplo con error y corregido</strong><span>un informe inventado con dos números por resolver, y la versión arreglada.</span></div></li>
 <li><div><strong>Playbook</strong><span>el paso a paso desde la carpeta vacía hasta el informe revisado.</span></div></li>
-<li><div><strong>Pruebas</strong><span>24 casos que muestran si el verificador responde como debe.</span></div></li>
+<li><div><strong>Pruebas</strong><span>25 casos que muestran si el verificador responde como debe.</span></div></li>
 </ul></div>
 </div>
 </div></section>
@@ -851,10 +851,10 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 2. Usa solo los datos que yo te entregue. Si un número no está en ellos, escribe [SIN ORIGEN] en su lugar. Nunca estimes ni completes.
 3. Al lado de cada número, pon la dirección: sistema, fecha de la consulta y el cálculo hecho.
 4. Si dos datos dan valores distintos para la misma medida, muestra los dos y pregúntame cuál vale.
-5. Al final, arma una tabla con: número, medida, período, sistema, fecha, cálculo, valor en el sistema y quién lo revisó. Deja las dos últimas columnas en blanco: las llena una persona, con el sistema abierto.
+5. Al final, arma una tabla con una línea por cada vez que aparece un número, en el orden del informe: número, medida, período, sistema, fecha, cálculo, valor en el sistema y quién lo revisó. Deja las dos últimas columnas en blanco: las llena una persona, con el sistema abierto.
 6. Si puedes ejecutar programas, pide mi autorización, descarga el kit, guarda el informe y las tablas con los números en formato brasileño (R$ 12.000,00 son doce mil reales; el verificador no lee 12,000) y ejecuta el verificador. Los archivos del kit están en portugués: explícame cada respuesta en español. Muestra la respuesta completa, sin resumir.
 
-No digas que un número es correcto. Di de dónde vino. Empieza por la primera pregunta.</pre>
+No digas que un número es correcto. Di de dónde vino. Habla conmigo y escribe el informe en español. Empieza por la primera pregunta.</pre>
 </div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
 <div class="cartoes3">
@@ -888,7 +888,7 @@ No digas que un número es correcto. Di de dónde vino. Empieza por la primera p
 <div class="numero"><b>51%</b><span>no lograron explicar cómo la IA llegó a un número cuando les preguntaron.</span></div>
 <div class="numero"><b>56%</b><span>vieron respuestas muy distintas para la misma instrucción, con los mismos datos.</span></div>
 <div class="numero"><b>4%</b><span>dijeron tener una única fuente de la verdad para los datos financieros.</span></div>
-<div class="numero"><b>24 de 24</b><span>pruebas del verificador se superaron el 29 de diciembre de 2026, en nuestra computadora. Esto mide el programa, no tu informe.</span></div>
+<div class="numero"><b>25 de 25</b><span>pruebas del verificador se superaron el 29 de diciembre de 2026, en nuestra computadora. Esto mide el programa, no tu informe.</span></div>
 </div>
 <p class="sub fonte">Los tres porcentajes son de la encuesta de 2026 de Datarails a 270 líderes financieros de empresas de Estados Unidos que facturan más de 100 millones de dólares. Datarails vende un programa para el área de finanzas: tómalo como una alerta, no como un retrato de todas las empresas. Fuentes, en inglés: <a href="https://www.prnewswire.com/il/news-releases/finance-teams-now-spend-a-quarter-of-their-week-fact-checking-ai-new-datarails-survey-finds-302899700.html" target="_blank" rel="noopener">comunicado de la encuesta</a> y <a href="https://ctmfile.com/story/finance-teams-spend-a-quarter-of-their-day-checking-ai" target="_blank" rel="noopener">CTMfile</a>.</p>
 </div></section>
@@ -901,7 +901,7 @@ No digas que un número es correcto. Di de dónde vino. Empieza por la primera p
 <div class="faq">
 <details><summary>¿Debo prohibir la IA en los informes?</summary><p>El método no pide eso. Pide que cada número tenga un origen y que una persona lo revise antes de presentarlo.</p></details>
 <details><summary>¿Necesito programar?</summary><p>No. La instrucción funciona en una conversación común. El verificador es opcional, y Claude Code o Codex pueden ejecutarlo por ti.</p></details>
-<details><summary>¿Sirve para hojas de cálculo y diapositivas?</summary><p>El verificador lee texto con números en formato brasileño: doce mil es 12.000,00, no 12,000.00. Convierte los números primero; el verificador se detiene si encuentra el otro formato. Antes de ejecutarlo, copia las frases y los números de las diapositivas o de la hoja de cálculo en un archivo de texto.</p></details>
+<details><summary>¿Sirve para hojas de cálculo y diapositivas?</summary><p>El verificador lee texto con números en formato brasileño: doce mil es 12.000,00, no 12,000.00. Convierte los números primero. El verificador se detiene en 12,000 y en 12.5, pero siempre lee 12.000 como doce mil. Antes de ejecutarlo, copia las frases y los números de las diapositivas o de la hoja de cálculo en un archivo de texto.</p></details>
 <details><summary>¿Mis datos salen de la computadora?</summary><p>El verificador funciona en tu computadora y no usa internet. Lo que pegas en la IA va a la empresa que la ofrece: confirma antes si tienes permiso.</p></details>
 <details><summary>¿Revisar todo no toma demasiado tiempo?</summary><p>Empieza por los números que cambian la decisión. El resto puede quedar fuera del informe hasta que alguien lo revise.</p></details>
 </div>

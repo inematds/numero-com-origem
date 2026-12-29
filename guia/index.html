@@ -723,7 +723,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <ul class="lista sim">
 <li><div><strong>Número sem nenhum endereço</strong><span>o que a IA pode ter inventado ou calculado sem contar.</span></div></li>
 <li><div><strong>Fonte trocada</strong><span>o valor veio de um sistema que não é o oficial.</span></div></li>
-<li><div><strong>Valor repetido sem dono</strong><span>o mesmo valor aparece em duas medidas e só uma tem endereço.</span></div></li>
+<li><div><strong>Valor repetido</strong><span>se o valor aparece duas vezes, cada vez precisa do seu endereço.</span></div></li>
 <li><div><strong>Valor que não bate</strong><span>o relatório diz uma coisa e a sua anotação do sistema diz outra.</span></div></li>
 </ul>
 </div>
@@ -798,7 +798,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <li><div><strong>Lista de conferência</strong><span>oito itens para olhar antes de o relatório sair, sem instalar nada.</span></div></li>
 <li><div><strong>Exemplo com erro e corrigido</strong><span>um relatório inventado com dois números a resolver, e a versão arrumada.</span></div></li>
 <li><div><strong>Playbook</strong><span>o passo a passo da pasta vazia ao relatório conferido.</span></div></li>
-<li><div><strong>Testes</strong><span>24 casos que mostram se o conferidor responde como deve.</span></div></li>
+<li><div><strong>Testes</strong><span>25 casos que mostram se o conferidor responde como deve.</span></div></li>
 </ul></div>
 </div>
 </div></section>
@@ -823,7 +823,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 2. Use só os dados que eu entregar. Se um número não estiver neles, escreva [SEM ORIGEM] no lugar. Nunca estime nem complete.
 3. Ao lado de cada número, ponha o endereço: sistema, data da consulta e a conta feita.
 4. Se dois dados derem valores diferentes para a mesma medida, mostre os dois e me pergunte qual vale.
-5. No fim, monte uma tabela com: número, medida, período, sistema, data, conta, valor no sistema e quem conferiu. Deixe as duas últimas colunas em branco: quem preenche é uma pessoa, com o sistema aberto.
+5. No fim, monte uma tabela com uma linha para cada vez que um número aparece, na ordem do relatório: número, medida, período, sistema, data, conta, valor no sistema e quem conferiu. Deixe as duas últimas colunas em branco: quem preenche é uma pessoa, com o sistema aberto.
 6. Se você consegue rodar programas, peça o meu sim, baixe o kit, salve o relatório e as tabelas com os números no formato brasileiro (R$ 12.000,00) e rode o conferidor. Mostre a resposta inteira, sem resumir.
 
 Não diga que um número está certo. Diga de onde ele veio. Comece pela primeira pergunta.</pre>
@@ -851,7 +851,7 @@ Não diga que um número está certo. Diga de onde ele veio. Comece pela primeir
 <div class="numero"><b>51%</b><span>não conseguiram explicar como a IA chegou a um número quando foram questionados.</span></div>
 <div class="numero"><b>56%</b><span>viram respostas bem diferentes para o mesmo pedido, com os mesmos dados.</span></div>
 <div class="numero"><b>4%</b><span>disseram ter uma fonte única da verdade para os dados financeiros.</span></div>
-<div class="numero"><b>24 de 24</b><span>testes do conferidor passaram em 29/12/2026, no nosso computador. Isso mede o programa, não o seu relatório.</span></div>
+<div class="numero"><b>25 de 25</b><span>testes do conferidor passaram em 29/12/2026, no nosso computador. Isso mede o programa, não o seu relatório.</span></div>
 </div>
 <p class="sub fonte">Os três percentuais são da pesquisa de 2026 da Datarails com 270 líderes financeiros de empresas dos Estados Unidos que faturam mais de 100 milhões de dólares. A Datarails vende programa para o financeiro: leia como alerta, não como retrato de todas as empresas. Fontes, em inglês: <a href="https://www.prnewswire.com/il/news-releases/finance-teams-now-spend-a-quarter-of-their-week-fact-checking-ai-new-datarails-survey-finds-302899700.html" target="_blank" rel="noopener">comunicado da pesquisa</a> e <a href="https://ctmfile.com/story/finance-teams-spend-a-quarter-of-their-day-checking-ai" target="_blank" rel="noopener">CTMfile</a>.</p>
 </div></section>
@@ -862,7 +862,7 @@ Não diga que um número está certo. Diga de onde ele veio. Comece pela primeir
 <div class="faq">
 <details><summary>Preciso proibir a IA nos relatórios?</summary><p>O método não pede isso. Ele pede que cada número tenha origem e que uma pessoa confira antes de apresentar.</p></details>
 <details><summary>Preciso programar?</summary><p>Não. O pedido funciona numa conversa comum. O conferidor é opcional, e o Claude Code ou o Codex pode rodar para você.</p></details>
-<details><summary>Serve para planilha e slides?</summary><p>O conferidor lê texto com números no formato brasileiro, como R$ 12.000,00. Copie as frases e os números dos slides ou da planilha para um arquivo de texto antes de rodar.</p></details>
+<details><summary>Serve para planilha e slides?</summary><p>O conferidor lê texto com números no formato brasileiro, como R$ 12.000,00. Ele para em 12,000 e em 12.5, mas lê 12.000 sempre como doze mil. Copie as frases e os números dos slides ou da planilha para um arquivo de texto antes de rodar.</p></details>
 <details><summary>Meus dados saem do computador?</summary><p>O conferidor roda no seu computador e não usa internet. O que você cola na IA vai para a empresa dela: confirme antes se você pode.</p></details>
 <details><summary>Conferir tudo não demora demais?</summary><p>Comece pelos números que mudam a decisão. O resto pode sair do relatório até alguém conferir.</p></details>
 </div>

@@ -19,13 +19,13 @@ from pathlib import Path
 
 ESCALA = {"mil": 1000, "milhão": 10**6, "milhões": 10**6, "milhao": 10**6, "milhoes": 10**6, "mi": 10**6,
           "bilhão": 10**9, "bilhões": 10**9, "bilhao": 10**9, "bilhoes": 10**9, "bi": 10**9}
-DATA = re.compile(r"\b\d{1,2}/\d{1,2}/\d{2,4}\b|\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}/\d{4}\b")
+DATA = re.compile(r"\b\d{1,2}/\d{1,2}/\d{2,4}\b|\b\d{4}-\d{2}-\d{2}\b|\b(?:0?[1-9]|1[0-2])/(?:19|20)\d{2}\b")
 # 2026 só é ano quando a frase diz que é ("em 2026", "março de 2026"); "2026 clientes" é número e precisa de origem
 MES = "janeiro|fevereiro|março|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro|ano|trimestre|semestre"
-ANO = re.compile(rf"\b(?:em|desde|até|(?:{MES})(?:\s+de)?)\s+((?:19|20)\d{{2}})(?=\s*(?:[.,;:)!?]|$|e\b|a\b|foi|foram|subiu|caiu))", re.I)
+ANO = re.compile(rf"\b(?:em|desde|(?:{MES})(?:\s+de)?)\s+((?:19|20)\d{{2}})(?=\s*(?:[.,;:)!?]|$|e\b|a\b|foi|foram|subiu|caiu))", re.I)
 MARCA = re.compile(r"\[\s*(?:sem origem|sin origen|no source)\s*\]", re.I)
 # 12,000 e 12.5 têm outro sentido no formato brasileiro: melhor parar do que adivinhar
-AMBIGUO = re.compile(r"(?<![\d.,])(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d{1,2}|\d+\.\d{4,})(?![\d]|[.,]\d)")
+AMBIGUO = re.compile(r"(?<![\d.,])(?:[1-9]\d{0,2}(?:,\d{3})+(?:\.\d+)?|\d+\.\d{1,2}|\d+\.\d{4,})(?![\d]|[.,]\d)")
 NUM = re.compile(r"(?P<sinal>(?<![\w)])[-−]\s?)?(?P<moeda>(?:R|US|A)\$|€)?\s?(?P<sinal2>[-−])?"
                  r"(?P<n>\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?)(?![\d])"
                  r"(?:\s?(?P<escala>milhões|milhoes|milhão|milhao|bilhões|bilhoes|bilhão|bilhao|mil|mi|bi)\b)?"
@@ -74,15 +74,15 @@ def do_relatorio(texto):
                 lista.append((i, m[grupo].strip()))
             limpa = rx.sub(lambda m: "·" * len(m[0]), limpa)
 
-        tira(re.compile(r"^\s*(?:#+\s*\d+(?:\.\d+)*[.)]?|\d+(?:\.\d+)*[.)])\s"), fora)
+        tira(re.compile(r"^\s*(?:#+\s*)?\d{1,2}(?:\.\d{1,2})*[.)]\s"), fora)
         tira(DATA, fora)
-        tira(re.compile(r"(?<![\w])[A-Za-z_]+[\d.]*\d[\w.]*"), fora)      # código ou nome: T3, v1.2
+        tira(re.compile(r"(?<!\w)(?:[vV]\d+(?:\.\d+)*|[TQSB]\d{1,2})(?!\w|[.,]\d)"), fora)      # código ou nome: T3, v1.2
         tira(ANO, fora, 1)
         marcas, ambiguos = [], []
         tira(MARCA, marcas)
         tira(AMBIGUO, ambiguos)
         avisos += [("SEM ORIGEM", t, [n], "marcado no próprio relatório. Descubra de onde vem ou tire do relatório.") for n, t in marcas]
-        avisos += [("FORMATO AMBÍGUO", t, [n], "escreva no formato brasileiro: 12.000 ou 12.000,00 para doze mil; 12,5 para doze e meio.")
+        avisos += [("FORMATO AMBÍGUO", t, [n], "escreva no formato brasileiro: 12.000 ou 12.000,00 para doze mil; 12,5 para doze e meio; 12,1250 se são três casas decimais.")
                    for n, t in ambiguos]
         achados += [(i, m[0].strip(), numero(m)) for m in NUM.finditer(limpa)]
     return achados, fora, avisos
@@ -113,7 +113,6 @@ def le_tabela(arq, exigidas):
 def confere(texto, enderecos, definicoes):
     """[(situação, número, linhas, explicação)] — situação 'ORIGEM COMPLETA' ou o problema."""
     achados, fora, avisos = do_relatorio(texto)
-    frases = [chave(x) for x in texto.splitlines()]
     defs = defaultdict(list)
     for d in definicoes:
         defs[chave(d["medida"])].append(d)
@@ -139,27 +138,15 @@ def confere(texto, enderecos, definicoes):
         if k not in reg:
             saida.append(("SEM ORIGEM", t, linhas, "nenhum endereço registrado. Descubra de onde veio ou tire do relatório."))
             continue
-        for _, e in reg[k]:
+        # cada aparição precisa da sua linha na tabela, na ordem do relatório: o programa não adivinha se é a mesma medida
+        for j, (_, e) in enumerate(reg[k]):
             situacao, porque = avalia(n, e, defs, vistos)
-            saida.append((situacao, t, sorted(set(linhas)), porque))
-        solto = sem_dono([e for _, e in reg[k]], linhas, frases)
-        if solto:
-            saida.append(("REPETIDO", t, solto, "o mesmo valor aparece mais de uma vez e a tabela não cobre esta linha. "
-                          "Se é outra medida, registre o endereço dela; se é a mesma, escreva o nome da medida na frase."))
+            saida.append((situacao, t, [linhas[min(j, len(linhas) - 1)]], porque))
+        if len(linhas) > len(reg[k]):
+            saida.append(("REPETIDO", t, linhas[len(reg[k]):], f"o valor aparece {len(linhas)} vezes e a tabela tem {len(reg[k])}. "
+                          "Ponha uma linha na tabela para cada vez, na ordem do relatório, com a medida de cada uma."))
     sobra = [e["numero"] for k, l in reg.items() if k not in onde for _, e in l]
     return saida, fora, sobra
-
-
-def sem_dono(ends, linhas, frases):
-    """Linhas em que um valor repetido não tem endereço próprio nem cita uma medida registrada com esse valor."""
-    if len(linhas) < 2 or len(ends) >= len(linhas):
-        return []
-    usados, solto = set(), []
-    for i in sorted(set(linhas)):
-        cita = {j for j, e in enumerate(ends) if e["medida"] and re.search(rf"\b{re.escape(chave(e['medida']))}\b", frases[i - 1])}
-        usados |= cita
-        solto += [i] * max(0, linhas.count(i) - len(cita))
-    return sorted(set(solto)) if len(solto) > len(ends) - len(usados) else []
 
 
 def avalia(n, e, defs, vistos):
@@ -203,11 +190,11 @@ def main(a=None):
         return 2
     ruins = [s for s in saida if s[0] != "ORIGEM COMPLETA"]
     for s in ruins + [s for s in saida if s[0] == "ORIGEM COMPLETA"]:
-        print(f"{'✅' if s[0] == 'ORIGEM COMPLETA' else '❌'} {s[0]}: {s[1]} (linha {', '.join(map(str, s[2]))})\n   {s[3]}")
-        for i in s[2]:
+        print(f"{'✅' if s[0] == 'ORIGEM COMPLETA' else '❌'} {s[0]}: {s[1]} (linha {', '.join(map(str, sorted(set(s[2]))))})\n   {s[3]}")
+        for i in sorted(set(s[2])):
             print(f"   {i}: “{texto.splitlines()[i - 1].strip()[:110]}”")
     if fora:
-        print("\nNão conferi (data, ano, numeração ou código): " + ", ".join(f"{t} (linha {i})" for i, t in fora))
+        print("\nNão conferi. Parece data, ano, numeração ou código; veja se algum é quantidade: " + ", ".join(f"{t} (linha {i})" for i, t in fora))
     if sobra:
         print("\nTem endereço, mas não aparece no relatório: " + ", ".join(sobra))
     print(f"\n{len(saida) - len(ruins)} com origem completa, {len(ruins)} a resolver.")
