@@ -540,8 +540,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <li>a checker that reads the report and lists the numbers with no source.</li>
 </ul>
 <p class="mut">It is for anyone who presents, approves, or signs off on reports. You need the AI you already use and access to the system the data comes from.</p>
-<h2 style="margin-top:44px">One contract, three revenues</h2>
-<p class="sub">A made-up example: the customer signed up for a one-year service for R$ 12,000, paid R$ 3,000 up front, and you delivered the first month. How much was the revenue? Sales says R$ 12,000. Cash says R$ 3,000. Accounting says R$ 1,000. All three numbers are real. If no one says which one counts, the AI may pick one, draw the chart, and not tell you.</p>
+<h2 style="margin-top:44px">One contract, three revenue figures</h2>
+<p class="sub">A made-up example: the customer signed up for a one-year service for R$ 12,000 (Brazilian reais), paid R$ 3,000 up front, and you delivered the first month. How much was the revenue? Sales says R$ 12,000. Cash says R$ 3,000. Accounting says R$ 1,000. All three numbers are real. If no one says which one counts, the AI may pick one, draw the chart, and not tell you. Then revenue seems to have dropped when it actually rose, and the company cuts where it should invest.</p>
 <p class="analogia"><b>Like in everyday life:</b> three people measure the same room, one in paces, one in hand spans, and one in meters. No one lied, but you can't buy flooring that way.</p>
 </div></div></section>
 
@@ -623,10 +623,10 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </ol>
 <div class="quiz"><h4>Check that it's clear</h4>
 <p>Ana is going to ask the AI for the month's revenue. Which sentence should go with the prompt?</p>
-<div class="ops"><button type="button" data-q="Correct for whom? The sentence doesn't say what counts.">“Revenue is the correct value for the month, with no errors.”</button><button type="button" data-q="ok|Right. The sentence says what's in and what's out.">“Delivered service counts; a paid down payment doesn't.”</button><button type="button" data-q="This tells the AI to choose, which is the problem.">“Use the most common definition of revenue.”</button></div>
+<div class="ops"><button type="button" data-q="Correct for whom? The sentence doesn't say what counts.">“Revenue is the correct value for the month, with no errors.”</button><button type="button" data-q="ok|Right. The sentence says what's in and what's out.">“Service delivered counts; the upfront payment does not.”</button><button type="button" data-q="This tells the AI to choose, which is the problem.">“Use the most common definition of revenue.”</button></div>
 <p class="dito" aria-live="polite"></p></div>
 <div class="fundo"><h4>Dig deeper</h4>
-<details><summary>Is there an official rule for revenue?</summary><p>Yes, there is. In Brazil, the accounting standard CPC 47 covers revenue from contracts with customers. For many ongoing services, revenue is recorded as they are delivered, but each contract has to be reviewed. Your accountant makes the call. The text is on the <a href="https://conteudo.cvm.gov.br/cvm_institucional/export/sites/cvm/menu/regulados/normascontabeis/cpc/CPC_47_Rev_14.pdf" target="_blank" rel="noopener">CVM website</a>. The CVM is the agency that oversees publicly traded companies.</p></details>
+<details><summary>Is there an official rule for revenue?</summary><p>Yes, there is. In Brazil, the accounting standard CPC 47 covers revenue from contracts with customers. For many ongoing services, revenue is recorded as they are delivered, but each contract has to be reviewed. Your accountant makes the call. The text is on the <a href="https://conteudo.cvm.gov.br/cvm_institucional/export/sites/cvm/menu/regulados/normascontabeis/cpc/CPC_47_Rev_14.pdf" target="_blank" rel="noopener">CVM website</a> (in Portuguese). The CVM is the agency that oversees publicly traded companies.</p></details>
 <details><summary>What if two departments need different values?</summary><p>Give them two names. “Revenue” and “money received” are separate measures, each with its own sentence. The example in the kit does this.</p></details>
 </div>
 <p class="analogia"><b>Like in everyday life:</b> ordering “a coffee” at home and at a coffee shop. If you don't say how you want it, someone decides for you.</p>
@@ -645,8 +645,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <p class="op-t">The official source for revenue is Accounting. The number in the report came from…</p>
 <div class="ops" data-grupo role="group" aria-label="Where the number came from"><button type="button" data-ver="a">Sales</button><button type="button" data-ver="b">Accounting</button><button type="button" data-ver="c">I don't know</button></div>
 <div aria-live="polite" style="margin-top:18px">
-<div class="cx" data-caso="a"><h5>❌ FONTE TROCADA (wrong source): R$ 12 mil</h5><p>The amount exists, but in another system. The checker tells you which source is official, and you look up the amount there.</p></div>
-<div class="cx" data-caso="b"><h5>✅ ORIGEM COMPLETA (source complete): R$ 1 mil</h5><p>It came from the right system, with the date, the calculation, and the name of the person who checked it.</p></div>
+<div class="cx" data-caso="a"><h5>❌ FONTE TROCADA (wrong source): R$ 12 mil (R$ 12,000)</h5><p>The amount exists, but in another system. The checker tells you which source is official, and you look up the amount there.</p></div>
+<div class="cx" data-caso="b"><h5>✅ ORIGEM COMPLETA (source complete): R$ 1 mil (R$ 1,000)</h5><p>It came from the right system, with the date, the calculation, and the name of the person who checked it.</p></div>
 <div class="cx" data-caso="c"><h5>❌ SEM ORIGEM (no source)</h5><p>Find out where it came from or take the number out of the report. It doesn't go to the meeting like this.</p></div>
 </div>
 </div>
@@ -660,7 +660,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <div class="ops"><button type="button" data-q="ok|Right. The official source counts, and the difference is worth understanding.">Uses the system and looks into the difference.</button><button type="button" data-q="The average of two amounts doesn't exist in any system.">Takes the average and adds a footnote.</button><button type="button" data-q="The AI doesn't know which of the two was updated.">Asks the AI to say which one looks right.</button></div>
 <p class="dito" aria-live="polite"></p></div>
 <div class="fundo"><h4>Digging deeper</h4>
-<details><summary>Isn't this basic?</summary><p>It seems so. In a survey of 270 finance leaders in the United States, only 4% said they had a single source of truth for their data. The survey is from a company that sells financial software, so read it as a warning sign. The sources are under <a href="#prova">Measured</a>.</p></details>
+<details><summary>Isn't this basic?</summary><p>It seems so. In a survey of 270 finance leaders in the United States, only 4% said they had a single source of truth: core data in one place, the same for everyone. The survey is from a company that sells financial software, so read it as a warning sign. The sources are under <a href="#prova">Measured</a>.</p></details>
 <details><summary>What if I have no system, just spreadsheets?</summary><p>Pick one spreadsheet, one owner, and one place. Write that on the list. Copies no longer count as a source.</p></details>
 </div>
 <p class="analogia"><b>Like in everyday life:</b> the house has several clocks, each showing a different time. So no one misses the bus, the family agrees on which one counts.</p>
@@ -692,7 +692,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </ol>
 <div class="quiz"><h4>Check that it's clear</h4>
 <p>The AI wrote “source: sales system” next to the value. Can Lia present it?</p>
-<div class="ops"><button type="button" data-q="The AI can make up the source along with the number.">Yes: the source is written in the report.</button><button type="button" data-q="Asking the same AI isn't opening the system.">Yes, if the AI confirms it one more time.</button><button type="button" data-q="ok|Right. The address only counts after someone has gone there.">Not yet: someone still has to open the system and look.</button></div>
+<div class="ops"><button type="button" data-q="The AI can make up the source along with the number.">Yes: the source is written in the report.</button><button type="button" data-q="Asking the same AI isn't opening the system.">Not yet: the AI still has to confirm it again.</button><button type="button" data-q="ok|Right. The address only counts after someone has gone there.">Not yet: someone still has to open the system and look.</button></div>
 <p class="dito" aria-live="polite"></p></div>
 <div class="fundo"><h4>Dig deeper</h4>
 <details><summary>What doesn't the checker know?</summary><p>It doesn't get into your system and doesn't know whether the data there is right. It also doesn't read numbers written out in words or numbers inside images. Dates and years are left out and show up in a list for you to look at.</p></details>
@@ -724,7 +724,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <div class="bloco">
 <h3>The Deloitte case in Australia</h3>
 <p>The consulting firm gave the government a report that cost 440,000 Australian dollars. It had references to studies that didn't exist and a made-up quote from a court ruling. The corrected version disclosed the use of AI, and the company agreed to refund the final payment.</p>
-<p class="medido">The company did not say the errors came from AI. Source: <a href="https://www.theregister.com/2025/10/06/deloitte_ai_report_australia/" target="_blank" rel="noopener">The Register, October 6, 2025</a> (in English).</p>
+<p class="medido">The company did not say the errors came from AI. Source: <a href="https://www.theregister.com/software/2025/10/06/deloitte-refunds-australian-government-over-ai-in-report/722000" target="_blank" rel="noopener">The Register, October 6, 2025</a> (in English).</p>
 </div>
 <div class="bloco">
 <h3>What finance leaders say</h3>
@@ -743,12 +743,14 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <ul class="lista sim">
 <li><div><strong>A number with no source address at all</strong><span>something the AI may have made up or calculated without telling you.</span></div></li>
 <li><div><strong>Wrong source</strong><span>the figure came from a system that isn't the official one.</span></div></li>
+<li><div><strong>A repeated value with no owner</strong><span>the same value shows up for two measures and only one has an address.</span></div></li>
 <li><div><strong>A figure that doesn't match</strong><span>the report says one thing and your note from the system says another.</span></div></li>
 </ul>
 </div>
 <div class="bloco">
 <h3>What it doesn't catch</h3>
 <ul class="lista">
+<li><div><strong>An address for something else</strong><span>it shows the sentence next to the measure; you are the one who spots the mix-up.</span></div></li>
 <li><div><strong>A system with wrong data</strong><span>if it's wrong there, the report comes out wrong.</span></div></li>
 <li><div><strong>A fake check</strong><span>if someone signs off without opening the system, it won't find out.</span></div></li>
 <li><div><strong>A flawed conclusion</strong><span>the number may be right while the explanation isn't.</span></div></li>
@@ -822,7 +824,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <li><div><strong>Checklist</strong><span>eight items to look at before the report goes out, with nothing to install.</span></div></li>
 <li><div><strong>Example with errors, then fixed</strong><span>a made-up report with two numbers to resolve, and the cleaned-up version.</span></div></li>
 <li><div><strong>Playbook</strong><span>step-by-step instructions from an empty folder to a checked report.</span></div></li>
-<li><div><strong>Tests</strong><span>18 cases that show whether the checker responds as it should.</span></div></li>
+<li><div><strong>Tests</strong><span>24 cases that show whether the checker responds as it should.</span></div></li>
 </ul></div>
 </div>
 </div></section>
@@ -850,7 +852,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 3. Next to each number, put its address: system, date it was looked up, and the calculation used.
 4. If two pieces of data give different values for the same measure, show both and ask me which one is correct.
 5. At the end, build a table with: number, measure, period, system, date, calculation, value in the system, and who checked it. Leave the last two columns blank: a person fills them in, with the system open.
-6. If you can run programs, ask for my OK, download the kit, save the tables, and run the checker. Show the whole response, without summarizing.
+6. If you can run programs, ask for my OK, download the kit, save the report and the tables with the numbers in Brazilian format (R$ 12.000,00 means twelve thousand reais; the checker does not read 12,000), and run the checker. The kit files are in Portuguese: explain each answer to me in English. Show the whole response, without summarizing.
 
 Don't say a number is right. Say where it came from. Start with the first question.</pre>
 </div>
@@ -886,7 +888,7 @@ Don't say a number is right. Say where it came from. Start with the first questi
 <div class="numero"><b>51%</b><span>couldn't explain how the AI got to a number when asked.</span></div>
 <div class="numero"><b>56%</b><span>saw very different answers to the same prompt with the same data.</span></div>
 <div class="numero"><b>4%</b><span>said they have a single source of truth for their financial data.</span></div>
-<div class="numero"><b>18 of 18</b><span>tests of the checker passed on December 29, 2026, on our computer. This measures the program, not your report.</span></div>
+<div class="numero"><b>24 of 24</b><span>tests of the checker passed on December 29, 2026, on our computer. This measures the program, not your report.</span></div>
 </div>
 <p class="sub fonte">The three percentages come from a 2026 Datarails survey of 270 finance leaders at U.S. companies with more than US$100 million in revenue. Datarails sells software to finance teams, so read this as a warning, not as a picture of all companies. Sources, in English: <a href="https://www.prnewswire.com/il/news-releases/finance-teams-now-spend-a-quarter-of-their-week-fact-checking-ai-new-datarails-survey-finds-302899700.html" target="_blank" rel="noopener">survey press release</a> and <a href="https://ctmfile.com/story/finance-teams-spend-a-quarter-of-their-day-checking-ai" target="_blank" rel="noopener">CTMfile</a>.</p>
 </div></section>
@@ -899,7 +901,7 @@ Don't say a number is right. Say where it came from. Start with the first questi
 <div class="faq">
 <details><summary>Do I need to ban AI from reports?</summary><p>The method doesn't ask for that. It asks that every number have a source and that a person check it before presenting.</p></details>
 <details><summary>Do I need to know how to code?</summary><p>No. The prompt works in a regular chat. The checker is optional, and Claude Code or Codex can run it for you.</p></details>
-<details><summary>Does it work for spreadsheets and slides?</summary><p>The checker reads text with numbers in Brazilian format, such as R$ 12.000,00. Copy the sentences and numbers from your slides or spreadsheet into a text file before running it.</p></details>
+<details><summary>Does it work for spreadsheets and slides?</summary><p>The checker reads text with numbers in Brazilian format: twelve thousand is 12.000,00, not 12,000.00. Convert the numbers first; the checker stops if it finds the other format. Copy the sentences and numbers from your slides or spreadsheet into a text file before running it.</p></details>
 <details><summary>Does my data leave my computer?</summary><p>The checker runs on your computer and doesn't use the internet. What you paste into the AI goes to the company behind it: check first that you're allowed to.</p></details>
 <details><summary>Doesn't checking everything take too long?</summary><p>Start with the numbers that change the decision. The rest can stay out of the report until someone checks it.</p></details>
 </div>
@@ -909,7 +911,7 @@ Don't say a number is right. Say where it came from. Start with the first questi
 <h2>Would you let AI put together the board report with no one checking it?</h2>
 <p>The Número com Origem kit is free at inema.club, right on the web.</p>
 <div class="cta"><a class="btn" href="#comecar">Copy the prompt and start</a></div>
-<p class="tresv"><a href="https://github.com/inematds/numero-com-origem/blob/main/kit/CHECKLIST.md" target="_blank" rel="noopener">Checklist (in Portuguese)</a> <span>·</span> <a href="https://github.com/inematds/numero-com-origem/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">Build from scratch (playbook)</a> <span>·</span> <a href="https://github.com/inematds/numero-com-origem" target="_blank" rel="noopener">The kit on GitHub</a></p>
+<p class="tresv"><a href="https://github.com/inematds/numero-com-origem/blob/main/kit/CHECKLIST.en.md" target="_blank" rel="noopener">Checklist</a> <span>·</span> <a href="https://github.com/inematds/numero-com-origem/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">Build from scratch (playbook)</a> <span>·</span> <a href="https://github.com/inematds/numero-com-origem" target="_blank" rel="noopener">The kit on GitHub</a></p>
 </div></section>
 
 </main>

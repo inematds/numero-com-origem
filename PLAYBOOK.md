@@ -47,6 +47,8 @@ python3 kit/confere.py meu-relatorio/relatorio.md \
 | FALTA PREENCHER | completar o endereço |
 | NÃO BATE | corrigir o relatório pelo valor do sistema |
 | DOIS VALORES | decidir qual vale naquele período |
+| REPETIDO | registrar o endereço da outra medida, ou escrever o nome da medida na frase |
+| FORMATO AMBÍGUO | escrever no formato brasileiro: 12.000,00 |
 | ORIGEM COMPLETA | pode ir; a pessoa que conferiu responde por ele |
 
 Saída `0`: todos completos. `1`: há número a resolver. `2`: não deu para conferir.

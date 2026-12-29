@@ -33,7 +33,7 @@ Este kit serve para você descobrir, antes da reunião, quais números do relat�
 - **[Lista de conferência](kit/CHECKLIST.md)**: oito itens para olhar antes de o relatório sair, sem instalar nada.
 - **[Exemplos](exemplos/)**: um relatório inventado com dois números a resolver e a versão corrigida.
 - **[Playbook](PLAYBOOK.md)**: da pasta vazia ao relatório conferido.
-- **[Testes](testes/test_confere.py)**: 18 casos do conferidor.
+- **[Testes](testes/test_confere.py)**: 24 casos do conferidor.
 
 ---
 
@@ -69,11 +69,13 @@ python3 kit/confere.py exemplos/relatorio-corrigido.md --enderecos exemplos/ende
 | `FALTA PREENCHER` | o endereço está incompleto |
 | `NÃO BATE` | o valor anotado do sistema é outro |
 | `DOIS VALORES` | a mesma medida, no mesmo período, tem dois valores |
+| `REPETIDO` | o mesmo valor aparece em outra linha que a tabela não cobre |
+| `FORMATO AMBÍGUO` | `12,000` ou `12.5`: escreva no formato brasileiro |
 | `ORIGEM COMPLETA` | dá para refazer o caminho, e uma pessoa anotou o valor |
 
 Código de saída: `0` tudo completo, `1` há número a resolver, `2` não deu para conferir.
 
-**Limites.** O conferidor lê texto com números no formato brasileiro (`R$ 12.000,00`, `R$ 12 mil`, `18%`). Ele não abre o seu sistema, não sabe se o dado de lá está certo e não lê número por extenso ou dentro de imagem. Datas, anos e numeração ficam de fora e aparecem numa lista. Número arredondado é aceito dentro do arredondamento escrito: `R$ 1 mil` bate com `R$ 1.049,90`.
+**Limites.** O conferidor lê texto com números no formato brasileiro (`R$ 12.000,00`, `R$ 12 mil`, `18%`). Ele não abre o seu sistema, não sabe se o dado de lá está certo e não lê número por extenso ou dentro de imagem. Datas, anos (“em 2026”) e numeração ficam de fora e aparecem numa lista. Ele mostra a frase ao lado da medida, mas não entende se o endereço é de outra coisa: essa leitura é sua. Número arredondado é aceito dentro do arredondamento escrito: `R$ 1 mil` bate com `R$ 1.049,90`.
 
 ## Mais no INEMA.CLUB
 

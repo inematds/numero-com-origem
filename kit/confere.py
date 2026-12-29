@@ -20,7 +20,12 @@ from pathlib import Path
 ESCALA = {"mil": 1000, "milhão": 10**6, "milhões": 10**6, "milhao": 10**6, "milhoes": 10**6, "mi": 10**6,
           "bilhão": 10**9, "bilhões": 10**9, "bilhao": 10**9, "bilhoes": 10**9, "bi": 10**9}
 DATA = re.compile(r"\b\d{1,2}/\d{1,2}/\d{2,4}\b|\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}/\d{4}\b")
-ANO = re.compile(r"(19|20)\d{2}")
+# 2026 só é ano quando a frase diz que é ("em 2026", "março de 2026"); "2026 clientes" é número e precisa de origem
+MES = "janeiro|fevereiro|março|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro|ano|trimestre|semestre"
+ANO = re.compile(rf"\b(?:em|desde|até|(?:{MES})(?:\s+de)?)\s+((?:19|20)\d{{2}})(?=\s*(?:[.,;:)!?]|$|e\b|a\b|foi|foram|subiu|caiu))", re.I)
+MARCA = re.compile(r"\[\s*(?:sem origem|sin origen|no source)\s*\]", re.I)
+# 12,000 e 12.5 têm outro sentido no formato brasileiro: melhor parar do que adivinhar
+AMBIGUO = re.compile(r"(?<![\d.,])(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d{1,2}|\d+\.\d{4,})(?![\d]|[.,]\d)")
 NUM = re.compile(r"(?P<sinal>(?<![\w)])[-−]\s?)?(?P<moeda>(?:R|US|A)\$|€)?\s?(?P<sinal2>[-−])?"
                  r"(?P<n>\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?)(?![\d])"
                  r"(?:\s?(?P<escala>milhões|milhoes|milhão|milhao|bilhões|bilhoes|bilhão|bilhao|mil|mi|bi)\b)?"
@@ -51,29 +56,36 @@ def numero(m):
 
 
 def le_numero(t):
+    if AMBIGUO.search(t or ""):
+        return None
     m = NUM.fullmatch((t or "").strip())
     return numero(m) if m else None
 
 
 def do_relatorio(texto):
-    """Lista de (linha, texto, número) e lista do que ficou de fora (datas, anos, numeração)."""
-    achados, fora = [], []
+    """(números achados, o que ficou de fora, marcas e formatos a resolver), cada item com a linha."""
+    achados, fora, avisos = [], [], []
     for i, linha in enumerate(texto.splitlines(), 1):
         limpa = linha
-        for rx in (re.compile(r"^\s*(?:#+\s*)?\d+(?:\.\d+)*[.)]\s"), DATA):
+
+        def tira(rx, lista, grupo=0):
+            nonlocal limpa
             for m in rx.finditer(limpa):
-                fora.append((i, m[0].strip()))
+                lista.append((i, m[grupo].strip()))
             limpa = rx.sub(lambda m: "·" * len(m[0]), limpa)
-        for m in NUM.finditer(limpa):
-            antes = limpa[m.start("n") - 1] if m.start("n") else " "
-            if antes.isalpha() or antes in "_.,":        # parte de código ou nome: T3, v1.2
-                fora.append((i, m[0].strip()))
-                continue
-            if ANO.fullmatch(m["n"]) and not (m["moeda"] or m["escala"] or m["pct"]):
-                fora.append((i, m[0].strip()))
-                continue
-            achados.append((i, m[0].strip(), numero(m)))
-    return achados, fora
+
+        tira(re.compile(r"^\s*(?:#+\s*\d+(?:\.\d+)*[.)]?|\d+(?:\.\d+)*[.)])\s"), fora)
+        tira(DATA, fora)
+        tira(re.compile(r"(?<![\w])[A-Za-z_]+[\d.]*\d[\w.]*"), fora)      # código ou nome: T3, v1.2
+        tira(ANO, fora, 1)
+        marcas, ambiguos = [], []
+        tira(MARCA, marcas)
+        tira(AMBIGUO, ambiguos)
+        avisos += [("SEM ORIGEM", t, [n], "marcado no próprio relatório. Descubra de onde vem ou tire do relatório.") for n, t in marcas]
+        avisos += [("FORMATO AMBÍGUO", t, [n], "escreva no formato brasileiro: 12.000 ou 12.000,00 para doze mil; 12,5 para doze e meio.")
+                   for n, t in ambiguos]
+        achados += [(i, m[0].strip(), numero(m)) for m in NUM.finditer(limpa)]
+    return achados, fora, avisos
 
 
 def le_texto(arq):
@@ -100,7 +112,8 @@ def le_tabela(arq, exigidas):
 
 def confere(texto, enderecos, definicoes):
     """[(situação, número, linhas, explicação)] — situação 'ORIGEM COMPLETA' ou o problema."""
-    achados, fora = do_relatorio(texto)
+    achados, fora, avisos = do_relatorio(texto)
+    frases = [chave(x) for x in texto.splitlines()]
     defs = defaultdict(list)
     for d in definicoes:
         defs[chave(d["medida"])].append(d)
@@ -120,7 +133,7 @@ def confere(texto, enderecos, definicoes):
     for i, t, n in achados:
         onde[n[:2]].append(i)
         rotulo.setdefault(n[:2], (t, n))
-    saida = []
+    saida = list(avisos)
     for k, linhas in onde.items():
         t, n = rotulo[k]
         if k not in reg:
@@ -128,9 +141,25 @@ def confere(texto, enderecos, definicoes):
             continue
         for _, e in reg[k]:
             situacao, porque = avalia(n, e, defs, vistos)
-            saida.append((situacao, t, linhas, porque))
+            saida.append((situacao, t, sorted(set(linhas)), porque))
+        solto = sem_dono([e for _, e in reg[k]], linhas, frases)
+        if solto:
+            saida.append(("REPETIDO", t, solto, "o mesmo valor aparece mais de uma vez e a tabela não cobre esta linha. "
+                          "Se é outra medida, registre o endereço dela; se é a mesma, escreva o nome da medida na frase."))
     sobra = [e["numero"] for k, l in reg.items() if k not in onde for _, e in l]
     return saida, fora, sobra
+
+
+def sem_dono(ends, linhas, frases):
+    """Linhas em que um valor repetido não tem endereço próprio nem cita uma medida registrada com esse valor."""
+    if len(linhas) < 2 or len(ends) >= len(linhas):
+        return []
+    usados, solto = set(), []
+    for i in sorted(set(linhas)):
+        cita = {j for j, e in enumerate(ends) if e["medida"] and re.search(rf"\b{re.escape(chave(e['medida']))}\b", frases[i - 1])}
+        usados |= cita
+        solto += [i] * max(0, linhas.count(i) - len(cita))
+    return sorted(set(solto)) if len(solto) > len(ends) - len(usados) else []
 
 
 def avalia(n, e, defs, vistos):
@@ -163,7 +192,8 @@ def main(a=None):
     p.add_argument("--definicoes", required=True)
     a = p.parse_args(a)
     try:
-        saida, fora, sobra = confere(le_texto(a.relatorio), le_tabela(a.enderecos, ("numero", *CAMPOS)),
+        texto = le_texto(a.relatorio)
+        saida, fora, sobra = confere(texto, le_tabela(a.enderecos, ("numero", *CAMPOS)),
                                      le_tabela(a.definicoes, ("medida", "definicao", "sistema_oficial")))
     except (Erro, OSError) as e:
         print(f"Não deu para conferir: {e}")
@@ -174,13 +204,14 @@ def main(a=None):
     ruins = [s for s in saida if s[0] != "ORIGEM COMPLETA"]
     for s in ruins + [s for s in saida if s[0] == "ORIGEM COMPLETA"]:
         print(f"{'✅' if s[0] == 'ORIGEM COMPLETA' else '❌'} {s[0]}: {s[1]} (linha {', '.join(map(str, s[2]))})\n   {s[3]}")
-        if len(s[2]) > 1:
-            print("   Aparece mais de uma vez: veja se fala da mesma medida em todas as linhas.")
+        for i in s[2]:
+            print(f"   {i}: “{texto.splitlines()[i - 1].strip()[:110]}”")
     if fora:
         print("\nNão conferi (data, ano, numeração ou código): " + ", ".join(f"{t} (linha {i})" for i, t in fora))
     if sobra:
         print("\nTem endereço, mas não aparece no relatório: " + ", ".join(sobra))
     print(f"\n{len(saida) - len(ruins)} com origem completa, {len(ruins)} a resolver.")
+    print("Leia cada frase ao lado da medida: se o endereço é de outra coisa, só você percebe.")
     print("Origem completa não garante que o sistema está certo. Número escrito por extenso eu não leio.")
     return 1 if ruins else 0
 

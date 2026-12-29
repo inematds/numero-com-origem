@@ -1,4 +1,4 @@
-import subprocess, sys, tempfile, unittest
+import subprocess, sys, unittest
 from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "kit"))
@@ -35,6 +35,30 @@ class Confere(unittest.TestCase):
         s, fora, _ = c.confere("1. Em 31/03/2026 e em 2025, R$ 1 mil", [e()], DEF)
         self.assertEqual((len(s), [f[1] for f in fora]), (1, ["1.", "31/03/2026", "2025"]))
 
+    # os casos em que uma versão anterior aprovava o que não devia
+    def test_mesmo_valor_outra_medida(self):
+        self.assertIn("REPETIDO", sit("Receita: R$ 1 mil\nCusto: R$ 1 mil", e()))
+        self.assertIn("REPETIDO", sit("Receita de R$ 1 mil e custo de R$ 1 mil", e()))
+
+    def test_mesma_medida_repetida(self):
+        self.assertEqual(sit("Receita: R$ 1 mil\nA receita de R$ 1 mil subiu", e()), ["ORIGEM COMPLETA"])
+
+    def test_um_endereco_para_cada(self):
+        d = DEF + [{"medida": "custo", "definicao": "o que saiu", "sistema_oficial": "Contabilidade"}]
+        self.assertEqual(sit("Receita: R$ 1 mil\nCusto: R$ 1 mil", e(), e(medida="custo"), defs=d), ["ORIGEM COMPLETA"] * 2)
+
+    def test_marca_sem_origem(self):
+        self.assertEqual(sit("Receita: R$ 1 mil\nMargem: [SEM ORIGEM]", e()), ["SEM ORIGEM", "ORIGEM COMPLETA"])
+
+    def test_quantidade_nao_e_ano(self):
+        for t in ("Clientes ativos: 2026", "São 2026 clientes", "Chegamos em 2026 clientes"):
+            self.assertEqual(sit(t, e()), ["SEM ORIGEM"], t)
+
+    def test_formato_de_fora_nao_vira_outro_valor(self):
+        for t in ("R$ 12,000", "US$ 1,200.50", "caiu 12.5%"):
+            self.assertEqual(sit(t, e()), ["FORMATO AMBÍGUO"], t)
+        self.assertIsNone(c.le_numero("R$ 12,000"))
+
     def test_formatos(self):
         for t, v in {"R$ 1,2 milhão": 1200000, "R$ 12.000": 12000, "US$ 3 bi": 3 * 10**9, "1200": 1200, "−5%": -5}.items():
             self.assertEqual(c.le_numero(t)[1], v, t)
@@ -54,9 +78,7 @@ class Confere(unittest.TestCase):
     def test_exemplo_corrigido(self): self.assertEqual(self.roda("relatorio-corrigido.md", "enderecos-corrigidos.csv")[0], 0)
 
     def test_sem_numero_nao_aprova(self):
-        with tempfile.NamedTemporaryFile("w", suffix=".md") as f:
-            f.write("nada aqui"); f.flush()
-            self.assertEqual(self.roda(f.name, "enderecos-da-ia.csv")[0], 2)
+        self.assertEqual(self.roda(RAIZ / "exemplos/relatorio-sem-numero.md", "enderecos-da-ia.csv")[0], 2)
 
     def test_modelo_em_branco_nao_aprova(self):
         self.assertEqual(self.roda("relatorio-da-ia.md", RAIZ / "kit/enderecos.csv")[0], 1)
