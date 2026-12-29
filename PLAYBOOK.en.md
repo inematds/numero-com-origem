@@ -30,6 +30,8 @@ The definition says what counts **and what does not count**. The person who answ
 Paste the text from [kit/PEDIDO.en.md](kit/PEDIDO.en.md) into your AI and give it the definitions and the data exported from the system.
 Save the text to `meu-relatorio/relatorio.md` and the table to `meu-relatorio/enderecos.csv`.
 
+`relatorio.md` holds only the text, without the addresses next to the numbers and without the table; with them, the checker also asks for the source of the numbers in the calculation (see `exemplos/relatorio-com-enderecos.md`).
+
 In `enderecos.csv`, `frase` is the full sentence copied from the report: it ties the address to the number, and each time a number appears it needs its own row.
 
 ## 4. Open the system

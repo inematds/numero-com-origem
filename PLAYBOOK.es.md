@@ -30,6 +30,8 @@ La definición dice qué cuenta **y qué no cuenta**. Quien decide es la persona
 Pega el texto de [kit/PEDIDO.es.md](kit/PEDIDO.es.md) en tu IA y entrégale las definiciones y los datos exportados del sistema.
 Guarda el texto en `meu-relatorio/relatorio.md` y la tabla en `meu-relatorio/enderecos.csv`.
 
+En `relatorio.md` va solo el texto, sin las direcciones al lado de los números y sin la tabla; con ellas, el verificador también pide el origen de los números del cálculo (mira `exemplos/relatorio-com-enderecos.md`).
+
 En `enderecos.csv`, `frase` es la frase completa copiada del informe: une la dirección con el número, y cada vez que aparece un número necesita su propia línea.
 
 ## 4. Abre el sistema

@@ -35,7 +35,7 @@ This kit is for finding out, before the meeting, which numbers in the report nob
 - **[Checklist](kit/CHECKLIST.en.md)**: eight items to look at before the report goes out, with nothing to install.
 - **[Examples](exemplos/)**: a made-up report with two numbers to resolve, and the corrected version.
 - **[Playbook](PLAYBOOK.en.md)**: from an empty folder to a checked report.
-- **[Tests](testes/test_confere.py)**: 28 test cases for the checker.
+- **[Tests](testes/test_confere.py)**: 29 test cases for the checker.
 
 ---
 
@@ -62,6 +62,8 @@ python3 kit/confere.py exemplos/relatorio-da-ia.md --enderecos exemplos/endereco
 # o mesmo relatório, corrigido (sai com código 0)
 python3 kit/confere.py exemplos/relatorio-corrigido.md --enderecos exemplos/enderecos-corrigidos.csv --definicoes exemplos/definicoes.csv
 ```
+
+`relatorio.md` holds only the text, without the addresses next to the numbers and without the table; with them, the checker also asks for the source of the numbers in the calculation (see `exemplos/relatorio-com-enderecos.md`).
 
 In `enderecos.csv`, `frase` is the full sentence copied from the report: it ties the address to the number, and each time a number appears it needs its own row.
 

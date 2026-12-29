@@ -28,6 +28,8 @@ A definição diz o que conta **e o que não conta**. Quem decide é a pessoa qu
 Cole o texto de [kit/PEDIDO.md](kit/PEDIDO.md) na sua IA e entregue as definições e os dados exportados do sistema.
 Salve o texto em `meu-relatorio/relatorio.md` e a tabela em `meu-relatorio/enderecos.csv`.
 
+Em `relatorio.md` vai só o texto, sem os endereços ao lado dos números e sem a tabela; com eles, o conferidor cobra origem também dos números da conta (veja `exemplos/relatorio-com-enderecos.md`).
+
 Em `enderecos.csv`, `frase` é a frase do relatório copiada inteira: é ela que liga o endereço ao número, e cada vez que um número aparece pede a sua linha.
 
 ## 4. Abra o sistema

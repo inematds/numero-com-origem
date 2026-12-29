@@ -35,7 +35,7 @@ Este kit sirve para que descubras, antes de la reunión, qué números del infor
 - **[Lista de verificación](kit/CHECKLIST.es.md)**: ocho puntos para revisar antes de que salga el informe, sin instalar nada.
 - **[Ejemplos](exemplos/)**: un informe inventado con dos números por resolver y la versión corregida.
 - **[Playbook](PLAYBOOK.es.md)**: de la carpeta vacía al informe verificado.
-- **[Pruebas](testes/test_confere.py)**: 28 casos del verificador.
+- **[Pruebas](testes/test_confere.py)**: 29 casos del verificador.
 
 ---
 
@@ -62,6 +62,8 @@ python3 kit/confere.py exemplos/relatorio-da-ia.md --enderecos exemplos/endereco
 # el mismo informe, corregido (termina con código 0)
 python3 kit/confere.py exemplos/relatorio-corrigido.md --enderecos exemplos/enderecos-corrigidos.csv --definicoes exemplos/definicoes.csv
 ```
+
+En `relatorio.md` va solo el texto, sin las direcciones al lado de los números y sin la tabla; con ellas, el verificador también pide el origen de los números del cálculo (mira `exemplos/relatorio-com-enderecos.md`).
 
 En `enderecos.csv`, `frase` es la frase completa copiada del informe: une la dirección con el número, y cada vez que aparece un número necesita su propia línea.
 

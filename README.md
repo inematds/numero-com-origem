@@ -33,7 +33,7 @@ Este kit serve para você descobrir, antes da reunião, quais números do relat�
 - **[Lista de conferência](kit/CHECKLIST.md)**: oito itens para olhar antes de o relatório sair, sem instalar nada.
 - **[Exemplos](exemplos/)**: um relatório inventado com dois números a resolver e a versão corrigida.
 - **[Playbook](PLAYBOOK.md)**: da pasta vazia ao relatório conferido.
-- **[Testes](testes/test_confere.py)**: 28 casos do conferidor.
+- **[Testes](testes/test_confere.py)**: 29 casos do conferidor.
 
 ---
 
@@ -60,6 +60,8 @@ python3 kit/confere.py exemplos/relatorio-da-ia.md --enderecos exemplos/endereco
 # o mesmo relatório, corrigido (sai com código 0)
 python3 kit/confere.py exemplos/relatorio-corrigido.md --enderecos exemplos/enderecos-corrigidos.csv --definicoes exemplos/definicoes.csv
 ```
+
+Em `relatorio.md` vai só o texto, sem os endereços ao lado dos números e sem a tabela; com eles, o conferidor cobra origem também dos números da conta (veja `exemplos/relatorio-com-enderecos.md`).
 
 Em `enderecos.csv`, `frase` é a frase do relatório copiada inteira: é ela que liga o endereço ao número, e cada vez que um número aparece pede a sua linha.
 

@@ -105,6 +105,11 @@ class Confere(unittest.TestCase):
 
     def test_exemplo_corrigido(self): self.assertEqual(self.roda("relatorio-corrigido.md", "enderecos-corrigidos.csv")[0], 0)
 
+    def test_endereco_dentro_do_relatorio_e_cobrado(self):
+        """O pedido manda salvar só o texto; se os endereços forem junto, o conferidor cobra os números da conta, nunca aprova."""
+        cod, t = self.roda("relatorio-com-enderecos.md", "enderecos-corrigidos.csv")
+        self.assertEqual(cod, 1); self.assertIn("SEM ORIGEM: R$ 12.000,00", t)
+
     def test_sem_numero_nao_aprova(self):
         self.assertEqual(self.roda(RAIZ / "exemplos/relatorio-sem-numero.md", "enderecos-da-ia.csv")[0], 2)
 
