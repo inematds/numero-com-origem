@@ -1,0 +1,66 @@
+import subprocess, sys, tempfile, unittest
+from pathlib import Path
+RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / "kit"))
+import confere as c  # noqa: E402
+
+DEF = [{"medida": "receita", "definicao": "serviço entregue", "sistema_oficial": "Contabilidade"}]
+
+
+def e(numero="R$ 1 mil", **k):
+    return dict(dict(numero=numero, medida="Receita", periodo="março", sistema="contabilidade", data="31/03/2026",
+                     conta="12.000 / 12", valor_no_sistema="R$ 1.000,00", conferido_por="Ana"), **k)
+
+
+def sit(texto, *ends, defs=DEF):
+    return [s[0] for s in c.confere(texto, list(ends), defs)[0]]
+
+
+class Confere(unittest.TestCase):
+    def test_completo(self): self.assertEqual(sit("Receita de R$ 1 mil", e()), ["ORIGEM COMPLETA"])
+    def test_outro_jeito_de_escrever(self): self.assertEqual(sit("Receita de R$ 1.000,00", e()), ["ORIGEM COMPLETA"])
+    def test_sem_origem(self): self.assertEqual(sit("Caiu 18%", e()), ["SEM ORIGEM"])
+    def test_unidade_importa(self): self.assertEqual(sit("São 1.000 clientes", e()), ["SEM ORIGEM"])
+    def test_sem_definicao(self): self.assertEqual(sit("R$ 1 mil", e(medida="lucro")), ["SEM DEFINIÇÃO"])
+    def test_definicao_dupla(self): self.assertEqual(sit("R$ 1 mil", e(), defs=DEF * 2), ["SEM DEFINIÇÃO"])
+    def test_fonte_trocada(self): self.assertEqual(sit("R$ 1 mil", e(sistema="Vendas")), ["FONTE TROCADA"])
+    def test_falta_conferir(self): self.assertEqual(sit("R$ 1 mil", e(conferido_por="")), ["FALTA PREENCHER"])
+    def test_nao_bate(self): self.assertEqual(sit("R$ 1 mil", e(valor_no_sistema="R$ 3.000,00")), ["NÃO BATE"])
+    def test_arredondado_bate(self): self.assertEqual(sit("R$ 1 mil", e(valor_no_sistema="R$ 1.049,90")), ["ORIGEM COMPLETA"])
+    def test_negativo_nao_bate(self): self.assertEqual(sit("R$ 1 mil", e(valor_no_sistema="-R$ 1.000,00")), ["NÃO BATE"])
+    def test_dois_valores(self):
+        self.assertEqual(sit("R$ 1 mil e R$ 2 mil", e(), e("R$ 2 mil", valor_no_sistema="R$ 2.000,00")), ["DOIS VALORES"] * 2)
+
+    def test_data_e_ano_ficam_de_fora_mas_aparecem(self):
+        s, fora, _ = c.confere("1. Em 31/03/2026 e em 2025, R$ 1 mil", [e()], DEF)
+        self.assertEqual((len(s), [f[1] for f in fora]), (1, ["1.", "31/03/2026", "2025"]))
+
+    def test_formatos(self):
+        for t, v in {"R$ 1,2 milhão": 1200000, "R$ 12.000": 12000, "US$ 3 bi": 3 * 10**9, "1200": 1200, "−5%": -5}.items():
+            self.assertEqual(c.le_numero(t)[1], v, t)
+
+    def roda(self, rel, end):
+        x = RAIZ / "exemplos"
+        r = subprocess.run([sys.executable, str(RAIZ / "kit/confere.py"), str(x / rel), "--enderecos", str(x / end),
+                            "--definicoes", str(x / "definicoes.csv")], capture_output=True, text=True)
+        return r.returncode, r.stdout
+
+    def test_exemplo_da_ia(self):
+        cod, t = self.roda("relatorio-da-ia.md", "enderecos-da-ia.csv")
+        self.assertEqual(cod, 1)
+        self.assertIn("FONTE TROCADA: R$ 12 mil", t); self.assertIn("SEM ORIGEM: 18%", t)
+        self.assertIn("1 com origem completa, 2 a resolver", t)
+
+    def test_exemplo_corrigido(self): self.assertEqual(self.roda("relatorio-corrigido.md", "enderecos-corrigidos.csv")[0], 0)
+
+    def test_sem_numero_nao_aprova(self):
+        with tempfile.NamedTemporaryFile("w", suffix=".md") as f:
+            f.write("nada aqui"); f.flush()
+            self.assertEqual(self.roda(f.name, "enderecos-da-ia.csv")[0], 2)
+
+    def test_modelo_em_branco_nao_aprova(self):
+        self.assertEqual(self.roda("relatorio-da-ia.md", RAIZ / "kit/enderecos.csv")[0], 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

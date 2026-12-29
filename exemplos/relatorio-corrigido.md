@@ -1,0 +1,4 @@
+# Relatório de março (exemplo inventado)
+
+A receita de março foi de R$ 1 mil.
+Entraram no banco R$ 3 mil no mês.
