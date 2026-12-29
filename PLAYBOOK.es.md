@@ -30,6 +30,8 @@ La definición dice qué cuenta **y qué no cuenta**. Quien decide es la persona
 Pega el texto de [kit/PEDIDO.es.md](kit/PEDIDO.es.md) en tu IA y entrégale las definiciones y los datos exportados del sistema.
 Guarda el texto en `meu-relatorio/relatorio.md` y la tabla en `meu-relatorio/enderecos.csv`.
 
+En `enderecos.csv`, `frase` es la frase completa copiada del informe: une la dirección con el número, y cada vez que aparece un número necesita su propia línea.
+
 ## 4. Abre el sistema
 
 Una persona completa `valor_no_sistema` y `conferido_por`, mirando el sistema. Si los completa la IA, la verificación no vale.
@@ -49,7 +51,6 @@ python3 kit/confere.py meu-relatorio/relatorio.md \
 | FALTA PREENCHER (falta completar) | completar la dirección |
 | NÃO BATE (no coincide) | corregir el informe con el valor del sistema |
 | DOIS VALORES (dos valores) | decidir cuál vale en ese período |
-| REPETIDO (repetido) | agregar a la tabla una línea por cada vez que aparece el valor, en el orden del informe |
 | FORMATO AMBÍGUO (formato ambiguo) | escribir en formato brasileño: 12.000,00 |
 | ORIGEM COMPLETA (origen completo) | se puede enviar; la persona que lo verificó responde por él |
 

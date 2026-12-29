@@ -35,7 +35,7 @@ This kit is for finding out, before the meeting, which numbers in the report nob
 - **[Checklist](kit/CHECKLIST.en.md)**: eight items to look at before the report goes out, with nothing to install.
 - **[Examples](exemplos/)**: a made-up report with two numbers to resolve, and the corrected version.
 - **[Playbook](PLAYBOOK.en.md)**: from an empty folder to a checked report.
-- **[Tests](testes/test_confere.py)**: 25 test cases for the checker.
+- **[Tests](testes/test_confere.py)**: 28 test cases for the checker.
 
 ---
 
@@ -63,15 +63,16 @@ python3 kit/confere.py exemplos/relatorio-da-ia.md --enderecos exemplos/endereco
 python3 kit/confere.py exemplos/relatorio-corrigido.md --enderecos exemplos/enderecos-corrigidos.csv --definicoes exemplos/definicoes.csv
 ```
 
+In `enderecos.csv`, `frase` is the full sentence copied from the report: it ties the address to the number, and each time a number appears it needs its own row.
+
 | Response | What it means |
 |---|---|
-| `SEM ORIGEM` (NO SOURCE) | the number is not in the address table |
+| `SEM ORIGEM` (NO SOURCE) | the number has no address for that sentence |
 | `SEM DEFINIÇÃO` (NO DEFINITION) | the measure's sentence or official system is missing |
 | `FONTE TROCADA` (WRONG SOURCE) | it came from a system that is not the official one |
 | `FALTA PREENCHER` (NEEDS FILLING IN) | the address is incomplete |
 | `NÃO BATE` (DOESN'T MATCH) | the value noted from the system is different |
 | `DOIS VALORES` (TWO VALUES) | the same measure, in the same period, has two values |
-| `REPETIDO` (REPEATED) | the value appears more times in the report than in the table; add one row for each time |
 | `FORMATO AMBÍGUO` (AMBIGUOUS FORMAT) | `12,000` or `12.5`: write it in Brazilian format |
 | `ORIGEM COMPLETA` (COMPLETE SOURCE) | the path can be retraced, and a person noted the value |
 

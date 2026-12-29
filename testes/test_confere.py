@@ -13,6 +13,10 @@ def e(numero="R$ 1 mil", **k):
 
 
 def sit(texto, *ends, defs=DEF):
+    """Endereço sem frase no teste = a primeira linha que tem o número (o caso comum)."""
+    for x in ends:
+        x.setdefault("frase", next((l for l in texto.splitlines() if any(a[2][:2] == c.le_numero(x["numero"])[:2]
+                                                                       for a in c.do_relatorio(l)[0])), ""))
     return [s[0] for s in c.confere(texto, list(ends), defs)[0]]
 
 
@@ -32,19 +36,35 @@ class Confere(unittest.TestCase):
         self.assertEqual(sit("R$ 1 mil e R$ 2 mil", e(), e("R$ 2 mil", valor_no_sistema="R$ 2.000,00")), ["DOIS VALORES"] * 2)
 
     def test_data_e_ano_ficam_de_fora_mas_aparecem(self):
-        s, fora, _ = c.confere("1. Em 31/03/2026 e em 2025, R$ 1 mil", [e()], DEF)
+        s, fora, _ = c.confere("1. Em 31/03/2026 e em 2025, R$ 1 mil", [e(frase="R$ 1 mil")], DEF)
         self.assertEqual((len(s), [f[1] for f in fora]), (1, ["1.", "31/03/2026", "2025"]))
 
     # os casos em que uma versão anterior aprovava o que não devia
-    def test_valor_repetido_pede_uma_linha_por_vez(self):
+    def test_valor_repetido_nao_pega_o_endereco_do_outro(self):
         for t in ("Receita: R$ 1 mil\nCusto: R$ 1 mil", "Receita de R$ 1 mil e custo de R$ 1 mil",
                   "Receita: R$ 1 mil\nCusto: R$ 1 mil (igual à receita)", "Receita: R$ 1 mil\nA receita de R$ 1 mil subiu"):
-            self.assertEqual(sit(t, e()), ["ORIGEM COMPLETA", "REPETIDO"], t)
+            self.assertEqual(sit(t, e()), ["ORIGEM COMPLETA", "SEM ORIGEM"], t)
 
-    def test_uma_linha_por_vez_na_ordem(self):
+    def test_ordem_da_tabela_nao_troca_a_fonte(self):
         d = DEF + [{"medida": "custo", "definicao": "o que saiu", "sistema_oficial": "Contabilidade"}]
-        s = c.confere("Receita: R$ 1 mil\nCusto: R$ 1 mil", [e(), e(medida="custo")], d)[0]
-        self.assertEqual([(x[0], x[2], x[3][:5]) for x in s], [("ORIGEM COMPLETA", [1], "Recei"), ("ORIGEM COMPLETA", [2], "custo")])
+        r, k = e(frase="Receita: R$ 1 mil"), e(medida="custo", frase="Custo: R$ 1 mil")
+        for ends in ([r, k], [k, r]):
+            s = c.confere("Receita: R$ 1 mil\nCusto: R$ 1 mil", ends, d)[0]
+            self.assertEqual([(x[0], x[2], x[3][:5].lower()) for x in s], [("ORIGEM COMPLETA", [1], "recei"), ("ORIGEM COMPLETA", [2], "custo")])
+
+    def test_falta_uma_linha_da_tabela(self):
+        d = DEF + [{"medida": "devoluções", "definicao": "o que voltou", "sistema_oficial": "Contabilidade"}]
+        s = c.confere("Receita: R$ 1 mil\nDevoluções: R$ 1 mil", [e(medida="devoluções", frase="Devoluções: R$ 1 mil")], d)[0]
+        self.assertEqual([(x[0], x[2]) for x in s], [("SEM ORIGEM", [1]), ("ORIGEM COMPLETA", [2])])
+
+    def test_frase_vaga_nao_decide(self):
+        self.assertEqual(sit("Receita: R$ 1 mil\nCusto: R$ 1 mil", e(frase="R$ 1 mil")), ["SEM ORIGEM"] * 2)
+        self.assertEqual(sit("Receita: R$ 1 mil", e(frase="")), ["SEM ORIGEM"])
+        self.assertEqual(sit("Receita: R$ 1 mil", e(frase="Receita")), ["SEM ORIGEM"])
+
+    def test_datas_e_prazos(self):
+        for t in ("até 2027.", "em 29 de dezembro de 2026", "December 29, 2026", "29 de diciembre de 2026", "2026-12-29"):
+            self.assertEqual(sit("Receita: R$ 1 mil, " + t, e()), ["ORIGEM COMPLETA"], t)
 
     def test_quantidade_no_titulo(self):
         for t in ("# 350 clientes ativos", "# 1.200 clientes", "USD1200 de custo"):

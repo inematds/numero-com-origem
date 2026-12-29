@@ -19,10 +19,14 @@ from pathlib import Path
 
 ESCALA = {"mil": 1000, "milhão": 10**6, "milhões": 10**6, "milhao": 10**6, "milhoes": 10**6, "mi": 10**6,
           "bilhão": 10**9, "bilhões": 10**9, "bilhao": 10**9, "bilhoes": 10**9, "bi": 10**9}
-DATA = re.compile(r"\b\d{1,2}/\d{1,2}/\d{2,4}\b|\b\d{4}-\d{2}-\d{2}\b|\b(?:0?[1-9]|1[0-2])/(?:19|20)\d{2}\b")
+MESES = ("jan(?:eiro|uary)|enero|fevereiro|february|febrero|março|marco|march|marzo|abril|april|maio|may|mayo|junho|june|junio|julho|july|julio|"
+         "agosto|august|setembro|september|septiembre|outubro|october|octubre|novembro|november|noviembre|dezembro|december|diciembre")
+DATA = re.compile(r"\b\d{1,2}/\d{1,2}/\d{2,4}\b|\b\d{4}-\d{2}-\d{2}\b|\b(?:0?[1-9]|1[0-2])/(?:19|20)\d{2}\b"
+                  rf"|\b\d{{1,2}}º?\s+de\s+(?:{MESES})\b(?:\s+de\s+(?:19|20)\d{{2}}\b)?"
+                  rf"|\b(?:{MESES})\s+\d{{1,2}},\s+(?:19|20)\d{{2}}\b", re.I)
 # 2026 só é ano quando a frase diz que é ("em 2026", "março de 2026"); "2026 clientes" é número e precisa de origem
 MES = "janeiro|fevereiro|março|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro|ano|trimestre|semestre"
-ANO = re.compile(rf"\b(?:em|desde|(?:{MES})(?:\s+de)?)\s+((?:19|20)\d{{2}})(?=\s*(?:[.,;:)!?]|$|e\b|a\b|foi|foram|subiu|caiu))", re.I)
+ANO = re.compile(rf"\b(?:em|desde|até|(?:{MES})(?:\s+de)?)\s+((?:19|20)\d{{2}})(?=\s*(?:[.,;:)!?]|$|e\b|a\b|foi|foram|subiu|caiu))", re.I)
 MARCA = re.compile(r"\[\s*(?:sem origem|sin origen|no source)\s*\]", re.I)
 # 12,000 e 12.5 têm outro sentido no formato brasileiro: melhor parar do que adivinhar
 AMBIGUO = re.compile(r"(?<![\d.,])(?:[1-9]\d{0,2}(?:,\d{3})+(?:\.\d+)?|\d+\.\d{1,2}|\d+\.\d{4,})(?![\d]|[.,]\d)")
@@ -30,8 +34,8 @@ NUM = re.compile(r"(?P<sinal>(?<![\w)])[-−]\s?)?(?P<moeda>(?:R|US|A)\$|€)?\s
                  r"(?P<n>\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?)(?![\d])"
                  r"(?:\s?(?P<escala>milhões|milhoes|milhão|milhao|bilhões|bilhoes|bilhão|bilhao|mil|mi|bi)\b)?"
                  r"(?P<pct>\s?%|\s+por cento\b)?", re.I)
-CAMPOS = ("medida", "periodo", "sistema", "data", "conta", "valor_no_sistema", "conferido_por")
-NOME = {"medida": "medida", "periodo": "período", "sistema": "sistema", "data": "data", "conta": "conta",
+CAMPOS = ("frase", "medida", "periodo", "sistema", "data", "conta", "valor_no_sistema", "conferido_por")
+NOME = {"frase": "frase do relatório", "medida": "medida", "periodo": "período", "sistema": "sistema", "data": "data", "conta": "conta",
         "valor_no_sistema": "valor no sistema", "conferido_por": "quem conferiu"}
 
 
@@ -128,24 +132,28 @@ def confere(texto, enderecos, definicoes):
         v = le_numero(e["valor_no_sistema"])
         if e["medida"] and v:
             vistos[chave(e["medida"]), chave(e["periodo"])].add(v[:2])
-    onde, rotulo = defaultdict(list), {}
-    for i, t, n in achados:
-        onde[n[:2]].append(i)
-        rotulo.setdefault(n[:2], (t, n))
+    linhas, usados = texto.splitlines(), set()
     saida = list(avisos)
-    for k, linhas in onde.items():
-        t, n = rotulo[k]
-        if k not in reg:
-            saida.append(("SEM ORIGEM", t, linhas, "nenhum endereço registrado. Descubra de onde veio ou tire do relatório."))
-            continue
-        # cada aparição precisa da sua linha na tabela, na ordem do relatório: o programa não adivinha se é a mesma medida
-        for j, (_, e) in enumerate(reg[k]):
+    livres = {}
+    for k, lista in reg.items():
+        livres[k] = [(j, chave(e["frase"]), e) for j, (_, e) in enumerate(lista)]
+    for i, t, n in achados:
+        k, frase = n[:2], chave(linhas[i - 1])
+        iguais = {chave(linhas[x - 1]) for x, _, m in achados if m[:2] == k}
+        # o endereço vale só para a frase copiada nele; frase que serve para duas linhas diferentes não decide
+        dele = [(j, e) for j, f, e in livres.get(k, []) if (k, j) not in usados and any(m[:2] == k for _, _, m in do_relatorio(e["frase"])[0])
+                and f in frase and sum(f in x for x in iguais) == 1]
+        if dele:
+            j, e = dele[0]
+            usados.add((k, j))
             situacao, porque = avalia(n, e, defs, vistos)
-            saida.append((situacao, t, [linhas[min(j, len(linhas) - 1)]], porque))
-        if len(linhas) > len(reg[k]):
-            saida.append(("REPETIDO", t, linhas[len(reg[k]):], f"o valor aparece {len(linhas)} vezes e a tabela tem {len(reg[k])}. "
-                          "Ponha uma linha na tabela para cada vez, na ordem do relatório, com a medida de cada uma."))
-    sobra = [e["numero"] for k, l in reg.items() if k not in onde for _, e in l]
+            saida.append((situacao, t, [i], porque))
+        elif k in reg:
+            saida.append(("SEM ORIGEM", t, [i], "há endereço com esse valor, mas não para esta frase. Copie a frase inteira do relatório na "
+                          "coluna “frase”, uma linha da tabela para cada vez que o número aparece."))
+        else:
+            saida.append(("SEM ORIGEM", t, [i], "nenhum endereço registrado. Descubra de onde veio ou tire do relatório."))
+    sobra = [e["numero"] for k, lista in livres.items() for j, _, e in lista if (k, j) not in usados]
     return saida, fora, sobra
 
 
@@ -196,7 +204,7 @@ def main(a=None):
     if fora:
         print("\nNão conferi. Parece data, ano, numeração ou código; veja se algum é quantidade: " + ", ".join(f"{t} (linha {i})" for i, t in fora))
     if sobra:
-        print("\nTem endereço, mas não aparece no relatório: " + ", ".join(sobra))
+        print("\nEndereço que não casou com nenhuma frase do relatório: " + ", ".join(sobra))
     print(f"\n{len(saida) - len(ruins)} com origem completa, {len(ruins)} a resolver.")
     print("Leia cada frase ao lado da medida: se o endereço é de outra coisa, só você percebe.")
     print("Origem completa não garante que o sistema está certo. Número escrito por extenso eu não leio.")

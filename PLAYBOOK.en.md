@@ -30,6 +30,8 @@ The definition says what counts **and what does not count**. The person who answ
 Paste the text from [kit/PEDIDO.en.md](kit/PEDIDO.en.md) into your AI and give it the definitions and the data exported from the system.
 Save the text to `meu-relatorio/relatorio.md` and the table to `meu-relatorio/enderecos.csv`.
 
+In `enderecos.csv`, `frase` is the full sentence copied from the report: it ties the address to the number, and each time a number appears it needs its own row.
+
 ## 4. Open the system
 
 A person fills in `valor_no_sistema` and `conferido_por`, looking at the system. If the AI fills them in, the check does not count.
@@ -49,7 +51,6 @@ python3 kit/confere.py meu-relatorio/relatorio.md \
 | FALTA PREENCHER (FIELDS MISSING) | complete the address |
 | NÃO BATE (MISMATCH) | correct the report using the system's value |
 | DOIS VALORES (TWO VALUES) | decide which one applies to that period |
-| REPETIDO (REPEATED) | add one row to the table for each time the value appears, in the order of the report |
 | FORMATO AMBÍGUO (AMBIGUOUS FORMAT) | write it in Brazilian format: 12.000,00 |
 | ORIGEM COMPLETA (SOURCE COMPLETE) | it can go out; the person who checked it answers for it |
 

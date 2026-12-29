@@ -28,6 +28,8 @@ A definição diz o que conta **e o que não conta**. Quem decide é a pessoa qu
 Cole o texto de [kit/PEDIDO.md](kit/PEDIDO.md) na sua IA e entregue as definições e os dados exportados do sistema.
 Salve o texto em `meu-relatorio/relatorio.md` e a tabela em `meu-relatorio/enderecos.csv`.
 
+Em `enderecos.csv`, `frase` é a frase do relatório copiada inteira: é ela que liga o endereço ao número, e cada vez que um número aparece pede a sua linha.
+
 ## 4. Abra o sistema
 
 Uma pessoa preenche `valor_no_sistema` e `conferido_por`, olhando o sistema. Se a IA preencher, a conferência não vale.
@@ -47,7 +49,6 @@ python3 kit/confere.py meu-relatorio/relatorio.md \
 | FALTA PREENCHER | completar o endereço |
 | NÃO BATE | corrigir o relatório pelo valor do sistema |
 | DOIS VALORES | decidir qual vale naquele período |
-| REPETIDO | pôr na tabela uma linha para cada vez que o valor aparece, na ordem do relatório |
 | FORMATO AMBÍGUO | escrever no formato brasileiro: 12.000,00 |
 | ORIGEM COMPLETA | pode ir; a pessoa que conferiu responde por ele |
 

@@ -35,7 +35,7 @@ Este kit sirve para que descubras, antes de la reunión, qué números del infor
 - **[Lista de verificación](kit/CHECKLIST.es.md)**: ocho puntos para revisar antes de que salga el informe, sin instalar nada.
 - **[Ejemplos](exemplos/)**: un informe inventado con dos números por resolver y la versión corregida.
 - **[Playbook](PLAYBOOK.es.md)**: de la carpeta vacía al informe verificado.
-- **[Pruebas](testes/test_confere.py)**: 25 casos del verificador.
+- **[Pruebas](testes/test_confere.py)**: 28 casos del verificador.
 
 ---
 
@@ -63,15 +63,16 @@ python3 kit/confere.py exemplos/relatorio-da-ia.md --enderecos exemplos/endereco
 python3 kit/confere.py exemplos/relatorio-corrigido.md --enderecos exemplos/enderecos-corrigidos.csv --definicoes exemplos/definicoes.csv
 ```
 
+En `enderecos.csv`, `frase` es la frase completa copiada del informe: une la dirección con el número, y cada vez que aparece un número necesita su propia línea.
+
 | Respuesta | Qué quiere decir |
 |---|---|
-| `SEM ORIGEM` (sin origen) | el número no está en la tabla de direcciones |
+| `SEM ORIGEM` (sin origen) | el número no tiene dirección para esa frase |
 | `SEM DEFINIÇÃO` (sin definición) | falta la frase o el sistema oficial de la medida |
 | `FONTE TROCADA` (fuente cambiada) | salió de un sistema que no es el oficial |
 | `FALTA PREENCHER` (falta completar) | la dirección está incompleta |
 | `NÃO BATE` (no coincide) | el valor anotado del sistema es otro |
 | `DOIS VALORES` (dos valores) | la misma medida, en el mismo período, tiene dos valores |
-| `REPETIDO` (repetido) | el valor aparece más veces en el informe que en la tabla; agrega una línea por cada vez |
 | `FORMATO AMBÍGUO` (formato ambiguo) | `12,000` o `12.5`: escríbelo en formato brasileño |
 | `ORIGEM COMPLETA` (origen completo) | se puede rehacer el camino, y una persona anotó el valor |
 

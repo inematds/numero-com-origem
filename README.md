@@ -33,7 +33,7 @@ Este kit serve para você descobrir, antes da reunião, quais números do relat�
 - **[Lista de conferência](kit/CHECKLIST.md)**: oito itens para olhar antes de o relatório sair, sem instalar nada.
 - **[Exemplos](exemplos/)**: um relatório inventado com dois números a resolver e a versão corrigida.
 - **[Playbook](PLAYBOOK.md)**: da pasta vazia ao relatório conferido.
-- **[Testes](testes/test_confere.py)**: 25 casos do conferidor.
+- **[Testes](testes/test_confere.py)**: 28 casos do conferidor.
 
 ---
 
@@ -61,15 +61,16 @@ python3 kit/confere.py exemplos/relatorio-da-ia.md --enderecos exemplos/endereco
 python3 kit/confere.py exemplos/relatorio-corrigido.md --enderecos exemplos/enderecos-corrigidos.csv --definicoes exemplos/definicoes.csv
 ```
 
+Em `enderecos.csv`, `frase` é a frase do relatório copiada inteira: é ela que liga o endereço ao número, e cada vez que um número aparece pede a sua linha.
+
 | Resposta | O que quer dizer |
 |---|---|
-| `SEM ORIGEM` | o número não está na tabela de endereços |
+| `SEM ORIGEM` | o número não tem endereço para aquela frase |
 | `SEM DEFINIÇÃO` | falta a frase ou o sistema oficial da medida |
 | `FONTE TROCADA` | veio de um sistema que não é o oficial |
 | `FALTA PREENCHER` | o endereço está incompleto |
 | `NÃO BATE` | o valor anotado do sistema é outro |
 | `DOIS VALORES` | a mesma medida, no mesmo período, tem dois valores |
-| `REPETIDO` | o valor aparece mais vezes no relatório do que na tabela; ponha uma linha para cada vez |
 | `FORMATO AMBÍGUO` | `12,000` ou `12.5`: escreva no formato brasileiro |
 | `ORIGEM COMPLETA` | dá para refazer o caminho, e uma pessoa anotou o valor |
 
